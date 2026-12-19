@@ -45,12 +45,22 @@
       artwork.innerHTML = '<div class="mini-terminal"><span class="mini-terminal-title">automation.py</span><code><span class="term-muted">$</span> python bot.py<br><span class="term-bright">&gt;</span> starting workflow...<br><span class="term-bright">&gt;</span> steps complete <span class="term-check">✓</span></code></div>';
     } else if (kind === "weather") {
       artwork.innerHTML = '<div class="weather-art"><div class="weather-sun"></div><div class="weather-cloud weather-cloud-one"></div><div class="weather-cloud weather-cloud-two"></div><div class="weather-bars"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>';
+    } else if (kind === "gateway") {
+      artwork.innerHTML = '<div class="art-workflow"><span class="art-workflow-tag">PROMPT</span><span class="art-workflow-arrow">↓</span><span class="art-workflow-core">ROUTE / SCORE</span><span class="art-workflow-arrow">↓</span><div class="art-workflow-options"><span>MODEL A</span><span>MODEL B</span><span>MODEL C</span></div><span class="art-workflow-metric">cost · latency · reliability</span></div>';
+    } else if (kind === "vision") {
+      artwork.innerHTML = '<div class="art-vision"><div class="art-frame"><small>FRAME 1</small><span class="art-frame-object"></span></div><div class="art-frame"><small>FRAME 2</small><span class="art-frame-object changed"></span></div><div class="art-vision-caption">∆ CHANGES DETECTED</div></div>';
+    } else if (kind === "agents") {
+      artwork.innerHTML = '<div class="art-agents"><span>SIMULATOR</span><i>↔</i><span>CRITIQUE</span><small>SCENARIO TESTS ✓</small></div>';
+    } else if (kind === "compiler") {
+      artwork.innerHTML = '<div class="art-compiler"><span>AWK SOURCE</span><b>↓ LEXER / PARSER</b><span>INTERPRETER</span><small>JAVA · UNIT TESTS</small></div>';
+    } else if (kind === "cpu") {
+      artwork.innerHTML = '<div class="art-cpu"><div class="art-cpu-top">CPU SIMULATOR</div><div class="art-cpu-grid"><span>ALU</span><span>32-BIT</span><span>MEMORY</span><span>INSTR.</span></div><small>FETCH • DECODE • EXECUTE</small></div>';
     }
     return artwork;
   }
 
   function createCard(project) {
-    const card = tag("article", `project-card${project.featured ? " project-featured" : ""}`);
+    const card = tag("article", `project-card${project.hero ? " project-featured" : ""}${project.featured && !project.hero ? " project-selected" : ""}`);
     card.dataset.category = project.category;
     const body = tag("div", "project-card-body");
     const topline = tag("div", "project-topline");
@@ -82,12 +92,48 @@
   }
 
   const projectsGrid = $("#projects-grid");
-  config.projects.forEach(project => projectsGrid.append(createCard(project)));
+  const extraGrid = $("#additional-projects-grid");
+  const extras = config.projects.filter(project => !project.featured);
+  config.projects.forEach(project => (project.featured ? projectsGrid : extraGrid).append(createCard(project)));
   setText("#project-count", `${String(config.projects.length).padStart(2, "0")} PROJECTS`);
+
+  const moreSection = $("#more-projects");
+  const moreButton = $("#toggle-projects");
+  const toggleArea = $(".more-projects-controls");
+  let isExpanded = false;
+  const showMore = (expanded) => {
+    isExpanded = expanded;
+    moreSection.hidden = !expanded;
+    moreButton.setAttribute("aria-expanded", String(expanded));
+    moreButton.textContent = expanded ? "Show fewer projects ↑" : `View ${extras.length} more projects ↓`;
+  };
+  moreButton.addEventListener("click", () => showMore(!isExpanded));
+  showMore(false);
+
   $$(".filter-button").forEach(button => button.addEventListener("click", () => {
     const filter = button.dataset.filter;
-    $$(".filter-button").forEach(item => { item.classList.toggle("active", item === button); item.setAttribute("aria-pressed", String(item === button)); });
-    $$(".project-card").forEach(card => { card.hidden = filter !== "all" && card.dataset.category !== filter; });
+    $$(".filter-button").forEach(item => {
+      item.classList.toggle("active", item === button);
+      item.setAttribute("aria-pressed", String(item === button));
+    });
+    let visibleFeatured = 0;
+    let visibleMore = 0;
+    $$(".project-card", projectsGrid).forEach(card => {
+      card.hidden = filter !== "all" && card.dataset.category !== filter;
+      if (!card.hidden) visibleFeatured++;
+    });
+    $$(".project-card", extraGrid).forEach(card => {
+      card.hidden = filter !== "all" && card.dataset.category !== filter;
+      if (!card.hidden) visibleMore++;
+    });
+    projectsGrid.hidden = !visibleFeatured;
+    toggleArea.hidden = filter !== "all" || extras.length === 0;
+    if (filter === "all") showMore(false);
+    else {
+      moreSection.hidden = visibleMore === 0;
+      moreButton.setAttribute("aria-expanded", String(visibleMore > 0));
+      isExpanded = visibleMore > 0;
+    }
   }));
 
   const skillsGrid = $("#skills-grid");

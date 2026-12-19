@@ -279,3 +279,46 @@ h2 span {color:var(--accent);}
 @media (prefers-reduced-motion:reduce) {
   *, *::before, *::after {scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
 }
+
+
+/* Portfolio additions: a focused top three and collapsible secondary projects. */
+.projects-grid[hidden], .more-projects[hidden], .more-projects-controls[hidden] { display: none !important; }
+.project-selected { border-color: color-mix(in srgb,var(--accent) 26%,var(--border)); }
+.more-projects { margin-top: 54px; }
+.more-projects-heading { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 22px; }
+.more-projects-heading h3 { font-size: 28px; line-height: 1.15; letter-spacing: -.04em; margin: 0; }
+.more-projects-heading p:not(.section-kicker) { color: var(--muted); font-size: 13px; }
+.more-projects-controls { display: flex; justify-content: center; margin-top: 28px; }
+.more-projects-controls .button { cursor: pointer; }
+.project-art-gateway { background: radial-gradient(circle at 50% 40%,#1a5964,#102c43 75%); }
+.art-workflow { display: flex; align-items: center; flex-direction: column; gap: 6px; color: #dbfdf3; font: 700 10px ui-monospace, monospace; letter-spacing: .09em; }
+.art-workflow-tag, .art-workflow-core { border: 1px solid #5a9d9e; border-radius: 6px; padding: 7px 17px; background: #173b4e; }
+.art-workflow-core { border-color: #7bedc9; color: #86ffdc; box-shadow: 0 0 18px #2b857b44; }
+.art-workflow-arrow { color: #77eacb; font-size: 14px; line-height: 1; }
+.art-workflow-options { display: flex; gap: 7px; }
+.art-workflow-options span { border: 1px solid #55768a; padding: 6px 9px; border-radius: 4px; background: #183448; font-size: 8px; }
+.art-workflow-metric { color: #9dc5d5; margin-top: 5px; font-size: 9px; }
+.project-art-vision { background: radial-gradient(circle at 55% 30%, #244266, #10223b 78%); }
+.art-vision { display: grid; grid-template-columns: repeat(2, 122px); gap: 12px; justify-content: center; }
+.art-frame { height: 116px; border: 1px solid #7395b5; border-radius: 7px; background: linear-gradient(#173850,#132939); position: relative; }
+.art-frame small { position: absolute; top: 7px; left: 8px; font-size: 9px; font-weight: 800; letter-spacing: .1em; color: #aad2e4; }
+.art-frame-object { position: absolute; left: 24px; top: 48px; width: 55px; height: 38px; background: #6eabbc; border: 2px solid #b5e0ed; border-radius: 4px; }
+.art-frame-object.changed { left: 49px; top: 39px; border-color: #8af0c6; box-shadow: 0 0 0 3px #7bedc966; }
+.art-vision-caption { grid-column: 1/-1; text-align: center; color: #9ff3d6; font: 700 11px ui-monospace, monospace; }
+.project-art-agents { background: radial-gradient(circle at 50% 50%,#29556a,#10233b 80%); }
+.art-agents { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center; width: 100%; color: #d8f3fa; font: 700 11px ui-monospace, monospace; }
+.art-agents span { border: 1px solid #78b5ba; background: #173f51; padding: 19px 13px; border-radius: 50%; font-size: 9px; }
+.art-agents i { color: #7bedc9; font-style: normal; font-size: 20px; }
+.art-agents small { flex-basis: 100%; text-align: center; letter-spacing: .12em; color: #90e1c7; }
+.project-art-compiler { background: linear-gradient(150deg,#2b3a5e,#11263c); }
+.art-compiler { display: flex; flex-direction: column; align-items: center; gap: 7px; color: #d9eeff; font: 700 11px ui-monospace, monospace; letter-spacing: .08em; }
+.art-compiler span { padding: 13px 28px; background: #16283e; border: 1px solid #7794b0; border-radius: 6px; }
+.art-compiler b { font-size: 10px; color: #74e1c2; }
+.art-compiler small { color: #a1bcd1; letter-spacing: .14em; }
+.project-art-cpu { background: radial-gradient(circle at 50% 44%,#234969,#10243b 73%); }
+.art-cpu { background: #102032; border: 1px solid #619db0; border-radius: 11px; width: 210px; padding: 14px; box-shadow: 0 0 0 7px #527b9730; color: #dbf2fc; text-align: center; }
+.art-cpu-top { color: #91f1d1; font: 800 11px ui-monospace, monospace; margin-bottom: 11px; }
+.art-cpu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.art-cpu-grid span { background: #24465c; border: 1px solid #54869b; border-radius: 4px; padding: 10px 2px; font: 700 10px ui-monospace, monospace; }
+.art-cpu small { display: block; margin-top: 10px; font: 700 9px ui-monospace, monospace; color: #8bbdc6; }
+@media (max-width: 760px) { .more-projects-heading { align-items: start; flex-direction: column; gap: 6px; } }

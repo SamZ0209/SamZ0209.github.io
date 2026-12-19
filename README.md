@@ -1,128 +1,81 @@
-# Developer Portfolio Website
+# Developer Portfolio — Samuel Zhao
 
-Welcome to my personal developer portfolio! This website showcases my software development projects, technical skills, and experience in computer science.
+A responsive, static website showcasing software engineering, AI, and computer science projects. Built with **HTML, CSS, and JavaScript**, and designed for free hosting on GitHub Pages. No frameworks, npm installation, database, paid hosting, or API keys are required to run the site.
 
-I am currently pursuing a Master's degree in Computer Science at the City College of New York (CCNY). I am interested in software engineering, artificial intelligence, automation, and building applications that solve real-world problems.
+## What you will see
 
-## Live Website
+The homepage highlights **three selected projects**:
 
-**Portfolio:** https://SamZ0209.github.io
+1. **VEDA — Voice AI Assistant:** Python, React, LiveKit, LLM APIs, MCP, and screen vision.
+2. **Multi-LLM API Gateway:** Python, MySQL, model routing, and analytics dashboard.
+3. **Bottleneck Shortest Path Visualizer:** C/Xlib, weighted graphs, and interactive visualization.
 
-## About the Website
+Select **View 6 more projects** to see:
 
-I created this portfolio to provide a centralized place where recruiters, employers, and other developers can explore my projects and learn more about my technical background.
+- Screen Change Detection (computer vision)
+- AssetOpsBench — Multi-Agent AI System (collaborative project)
+- Auto-Login Bot (Selenium)
+- AWK to Java Translator (lexer, parser, interpreter)
+- CPU Simulator (32-bit ALU, memory)
+- Weather Web App (retained from the earlier website; **not on the latest résumé**)
 
-The website features:
+The project-category filters show all matching items, including the secondary projects. Project descriptions are based on the latest résumé and previously supplied website details; review them before publishing.
 
-- A responsive design for desktop and mobile devices
-- Dark and light mode support
-- An interactive project showcase with category filters
-- Information about my technical skills and education
-- Links to my GitHub repositories, résumé, and contact information
+## Site features
 
-## Featured Projects
+- Three prominent projects plus expandable additional work
+- Category filtering for AI, algorithms, systems, automation, and web development
+- Responsive layout and mobile navigation
+- Dark/light theme toggle
+- Optional links for source code, demos, résumé, GitHub, LinkedIn, and email
+- No third-party scripts, tracking, or paid dependencies
 
-### 1. VEDA — Voice AI Assistant
+## Run locally
 
-A personal AI assistant designed to support real-time voice conversations, tool execution, screen understanding, and persistent memory.
+Double-click `index.html` to open the portfolio in your browser. Optionally, run a local server from this folder:
 
-**Technologies:** Python, LiveKit, OpenAI, Gemini, Groq, Model Context Protocol (MCP)
+```bash
+python3 -m http.server 8000
+```
 
-Key features include real-time voice interactions, integration with external tools through MCP, screen understanding using vision models, and conversation history with user-approved memory.
+Then open http://localhost:8000.
 
-### 2. Bottleneck Path Visualizer
+## Customize
 
-An interactive graph visualization application developed in C using the X Window System.
+Most changes only require editing `data.js`:
 
-**Technologies:** C, Xlib, Graph Algorithms
+- **Profile:** `name`, `role`, `introduction`, `aboutOne`, `aboutTwo`, and contact links.
+- **Skills:** Edit the three `skills` groups.
+- **Project ordering:** The first three entries with `featured: true` appear immediately; all others appear under More Projects. The first project with `hero: true` gets the largest card.
+- **Category filters:** Use one of `ai`, `algorithms`, `systems`, `automation`, or `web` for each project's `category`.
+- **Project links:** Set `source` and/or `demo` to a real HTTPS link; an empty string hides that link. The original project's repository URLs were preserved, but **were not checked for accessibility**. New projects have no fabricated repository URLs.
+- **Résumé:** The résumé link is intentionally disabled by default. If you want your résumé publicly available, review it for personal information first, add your chosen PDF to the folder, then set `resume` to its filename in `data.js`.
 
-The application reads coordinates from an input file, displays points graphically, allows users to select starting and ending locations, and computes a bottleneck path through the graph.
+Please do not upload API keys, credentials, passwords, private files, or sensitive automation secrets to a public repository.
 
-### 3. Auto-Login Automation Bot
+## File structure
 
-A Python-based automation project designed to simplify repetitive login procedures.
+```text
+index.html      HTML sections and project filters
+styles.css      Layout, styles, illustrations, responsive rules
+app.js          Project rendering, filters, mobile nav, theme switch
+data.js         Profile, skills, projects and links
+favicon.svg     Browser tab icon
+.nojekyll       Prevents Jekyll processing on GitHub Pages
+README.md       This guide
+```
 
-**Technologies:** Python, Automation
+## Publish for $0 using GitHub Pages
 
-This project explores automating repetitive user interactions and organizing automation tasks into reusable code.
+1. Create a **public** GitHub repository named `SamZ0209.github.io` (or `<your-username>.github.io` if you change accounts).
+2. Upload the **contents** of this folder to the root of the repository. `index.html` should be in the root.
+3. Commit the files to the `main` branch.
+4. In your repository, open **Settings → Pages**.
+5. Under **Build and deployment**, choose **Deploy from a branch**, then select `main` and `/(root)`.
+6. Open `https://SamZ0209.github.io` once GitHub Pages publishes the site.
 
-### 4. Weather Web Application
+GitHub Pages documentation: https://docs.github.com/en/pages/quickstart
 
-A web application designed to display weather information through a user-friendly interface.
+## Future improvements
 
-**Technologies:** HTML, CSS, JavaScript
-
-This project focuses on frontend development, user interface design, and organizing interactive JavaScript functionality.
-
-## Technologies Used
-
-The portfolio itself is developed with:
-
-- **HTML5** — Website structure and content
-- **CSS3** — Styling, responsive layout, and animations
-- **JavaScript** — Interactive features and project filtering
-- **Git & GitHub** — Version control and source code management
-- **GitHub Pages** — Free website hosting
-
-The website does not require a backend server, database, or paid hosting service.
-
-## Running the Website Locally
-
-1. Clone or download this repository.
-2. Open the project folder in Visual Studio Code.
-3. Open `index.html` in a web browser.
-
-Alternatively, use the Live Server extension in VS Code to preview the website.
-
-No additional dependencies or installation steps are required.
-
-## Project Structure
-
-- `index.html` — Main website structure
-- `styles.css` — Website styling and responsive design
-- `app.js` — Interactive functionality
-- `data.js` — Portfolio information and project details
-- `favicon.svg` — Website icon
-- `.nojekyll` — GitHub Pages configuration
-- `README.md` — Project documentation
-
-## Deployment
-
-This website is hosted using GitHub Pages.
-
-To deploy your own version:
-
-1. Fork or download this repository.
-2. Update `data.js` with your personal information.
-3. Create a public GitHub repository named `YOUR-USERNAME.github.io`.
-4. Upload the website files to the repository.
-5. Navigate to **Settings → Pages**.
-6. Configure GitHub Pages to deploy from the `main` branch and root directory.
-
-Once deployed, the portfolio will be available at `https://YOUR-USERNAME.github.io`.
-
-## Future Improvements
-
-I plan to continue improving this portfolio as I develop additional projects and gain more experience.
-
-Potential improvements include:
-
-- Adding screenshots and video demonstrations
-- Expanding the technical explanations of individual projects
-- Including links to additional GitHub repositories
-- Showcasing new applications and academic projects
-- Improving accessibility and user experience
-
-## Contact
-
-Feel free to connect with me or explore my other projects.
-
-**GitHub:** https://github.com/SamZ0209
-
-**LinkedIn:** https://www.linkedin.com/in/samzhao2893/
-
-**Portfolio:** https://SamZ0209.github.io
-
----
-
-*This portfolio is an ongoing project and will be updated as I continue developing my technical skills and building new applications.*
+Add screenshots, short demo videos, and project-specific README files for the best projects. Consider tailoring the top three projects to the roles you apply for: for computer vision roles, the Screen Change Detection project may replace Bottleneck Shortest Path in the featured section.
