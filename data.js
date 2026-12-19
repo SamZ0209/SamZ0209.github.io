@@ -67,7 +67,7 @@ const PORTFOLIO = {
     {
       title: "Screen Change Detection",
       category: "ai", categoryLabel: "COMPUTER VISION", number: "04",
-      featured: false, hero: false, art: "vision", status: "Computer vision experiment",
+      featured: true, hero: false, art: "vision", status: "Computer vision experiment",
       summary: "A computer vision prototype for detecting differences between screen captures, developed as an experiment supporting VEDA.",
       details: [
         "Compared screenshots using frame differencing and thresholding.",
@@ -75,7 +75,7 @@ const PORTFOLIO = {
         "Explored identifying meaningful visual changes on screen."
       ],
       tech: ["Computer Vision", "Frame Differencing", "Thresholding", "F1 Score"],
-      source: "", demo: ""
+      source: "https://github.com/SamZ0209/Computer-Vision-Screen-Change-Detection.git", demo: ""
     },
     {
       title: "AssetOpsBench — Multi-Agent AI",
